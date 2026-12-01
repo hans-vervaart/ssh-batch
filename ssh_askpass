@@ -158,7 +158,7 @@ do
       fi
       if [ $# -gt 0 ] && \
          cat $0 | tr '$' '\n' | sed 's~$~#~' | \
-         egrep "^[{]{0,1}${__Opt}_ARG[^A-Za-z_]" > /dev/null 2>&1
+         grep -E "^[{]{0,1}${__Opt}_ARG[^A-Za-z_]" > /dev/null 2>&1
       then
          eval ${__Opt}_ARG[$\{#${__Opt}_ARG[@]\}]=\"$1\"
          shift
